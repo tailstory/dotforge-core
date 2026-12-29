@@ -1,6 +1,6 @@
 # Dotforge core
 
-The `.dotforge` file format for JavaScript: its types, and reading and writing it. [Dotforge](https://github.com/tailstory/dotforge) is the editor.
+The `.dotforge` file format for JavaScript: its types, reading and writing it, and filling in its fields. [Dotforge](https://github.com/tailstory/dotforge) is the editor.
 
 ```bash
 npm install @dotforge/core
@@ -15,6 +15,17 @@ const contents = serializeDocument(label);
 ```
 
 Sizes and positions are millimetres. `parseDocument` throws an `InvalidDocumentError` that says what is wrong with a file.
+
+Text can hold fields, such as `{{Size}}`, and one label can be filled again for each row of a spreadsheet:
+
+```js
+import { documentFields, fillDocument } from "@dotforge/core";
+
+documentFields(label); // ["Size"]
+const large = fillDocument(label, { Size: "L" });
+```
+
+A field with no value stays as it is written.
 
 For other languages, [`schemas/document.schema.json`](schemas/document.schema.json) is the format as a JSON Schema.
 

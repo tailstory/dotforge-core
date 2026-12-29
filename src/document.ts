@@ -6,7 +6,7 @@ export interface DotforgeDocument {
   [property: string]: unknown;
 }
 
-/** Text, placed by its top left corner. */
+/** Text, placed by its top left corner. It can hold fields, as `{{Name}}`. */
 export interface TextElement {
   type: "text";
   x: number;
