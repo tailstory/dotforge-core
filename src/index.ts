@@ -1,1 +1,2 @@
-export * from "./document";
+export * from "./document.js";
+export * from "./file.js";
