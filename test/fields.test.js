@@ -25,6 +25,26 @@ test("fields are listed once each, in order", () => {
   assert.deepEqual(documentFields(document), ["Size", "Style No"]);
 });
 
+test("a barcode's fields are filled like text", () => {
+  const document = {
+    ...label("{{UPC}}"),
+    elements: [
+      {
+        type: "barcode",
+        x: 5,
+        y: 5,
+        text: "{{UPC}}",
+        format: "upca",
+        barWidth: 0.375,
+        height: 10,
+      },
+    ],
+  };
+  assert.deepEqual(documentFields(document), ["UPC"]);
+  const [element] = fillDocument(document, { UPC: "012345678905" }).elements;
+  assert.equal(element.text, "012345678905");
+});
+
 test("braces that hold no name are text", () => {
   const document = label("{{}} {{ }} {Size} {{Size}");
   assert.deepEqual(documentFields(document), []);

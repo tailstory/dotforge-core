@@ -16,7 +16,7 @@ const contents = serializeDocument(label);
 
 Sizes and positions are millimetres. `parseDocument` throws an `InvalidDocumentError` that says what is wrong with a file.
 
-Text can hold fields, such as `{{Size}}`, and one label can be filled again for each row of a spreadsheet:
+A label holds text and barcodes (`upca`, `ean13` and `code128`). Their text can hold fields, such as `{{Size}}`, and one label can be filled again for each row of a spreadsheet:
 
 ```js
 import { documentFields, fillDocument } from "@dotforge/core";
