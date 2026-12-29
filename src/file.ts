@@ -2,6 +2,7 @@ import {
   BARCODE_FORMATS,
   type DotforgeDocument,
   type LabelElement,
+  TEXT_ALIGNS,
 } from "./document.js";
 
 /** The longest side a document can have, in millimetres. */
@@ -74,12 +75,25 @@ function checkElement(
       throw new InvalidDocumentError(`${path}.${size} must be above 0.`);
     }
   }
-  if (
-    value.type === "barcode" &&
-    !BARCODE_FORMATS.some((format) => format === value.format)
-  ) {
+  if (value.type === "barcode") {
+    checkOneOf(BARCODE_FORMATS, value.format, `${path}.format`);
+    return;
+  }
+  if (value.bold !== undefined && typeof value.bold !== "boolean") {
+    throw new InvalidDocumentError(`${path}.bold must be true or false.`);
+  }
+  if (value.width !== undefined && !isPositive(value.width)) {
+    throw new InvalidDocumentError(`${path}.width must be above 0.`);
+  }
+  if (value.align !== undefined) {
+    checkOneOf(TEXT_ALIGNS, value.align, `${path}.align`);
+  }
+}
+
+function checkOneOf(choices: readonly string[], value: unknown, path: string) {
+  if (!choices.some((choice) => choice === value)) {
     throw new InvalidDocumentError(
-      `${path}.format must be one of ${BARCODE_FORMATS.join(", ")}.`,
+      `${path} must be one of ${choices.join(", ")}.`,
     );
   }
 }
