@@ -1,4 +1,8 @@
-import type { DotforgeDocument, TextElement } from "./document.js";
+import {
+  BARCODE_FORMATS,
+  type DotforgeDocument,
+  type LabelElement,
+} from "./document.js";
 
 /** The longest side a document can have, in millimetres. */
 export const MAX_DIMENSION_MM = 10_000;
@@ -48,13 +52,13 @@ function checkDocument(value: unknown): asserts value is DotforgeDocument {
 function checkElement(
   value: unknown,
   index: number,
-): asserts value is TextElement {
+): asserts value is LabelElement {
   const path = `elements[${index}]`;
   if (!isObject(value)) {
     throw new InvalidDocumentError(`${path} must be an object.`);
   }
-  if (value.type !== "text") {
-    throw new InvalidDocumentError(`${path}.type must be "text".`);
+  if (value.type !== "text" && value.type !== "barcode") {
+    throw new InvalidDocumentError(`${path}.type must be "text" or "barcode".`);
   }
   if (typeof value.text !== "string") {
     throw new InvalidDocumentError(`${path}.text must be text.`);
@@ -64,8 +68,19 @@ function checkElement(
       throw new InvalidDocumentError(`${path}.${axis} must be a number.`);
     }
   }
-  if (!isPositive(value.fontSize)) {
-    throw new InvalidDocumentError(`${path}.fontSize must be above 0.`);
+  const sizes = value.type === "text" ? ["fontSize"] : ["barWidth", "height"];
+  for (const size of sizes) {
+    if (!isPositive(value[size])) {
+      throw new InvalidDocumentError(`${path}.${size} must be above 0.`);
+    }
+  }
+  if (
+    value.type === "barcode" &&
+    !BARCODE_FORMATS.some((format) => format === value.format)
+  ) {
+    throw new InvalidDocumentError(
+      `${path}.format must be one of ${BARCODE_FORMATS.join(", ")}.`,
+    );
   }
 }
 

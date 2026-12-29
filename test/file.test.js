@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
+  BARCODE_FORMATS,
   InvalidDocumentError,
   MAX_DIMENSION_MM,
   parseDocument,
@@ -13,6 +14,15 @@ const schema = new URL("../schemas/document.schema.json", import.meta.url);
 const matchesSchema = new Ajv().compile(JSON.parse(readFileSync(schema)));
 
 const element = { type: "text", x: 5, y: 10, text: "Hello", fontSize: 3 };
+const barcode = {
+  type: "barcode",
+  x: 5,
+  y: 20,
+  text: "{{UPC}}",
+  format: "upca",
+  barWidth: 0.375,
+  height: 12,
+};
 const label = { width: 100, height: 150, elements: [element] };
 
 test("a document survives being written and read", () => {
@@ -21,7 +31,11 @@ test("a document survives being written and read", () => {
 
 test("the schema accepts what the package accepts", () => {
   const largest = { ...label, width: MAX_DIMENSION_MM };
-  for (const document of [label, largest]) {
+  const barcodes = BARCODE_FORMATS.map((format) => ({
+    ...label,
+    elements: [element, { ...barcode, format }],
+  }));
+  for (const document of [label, largest, ...barcodes]) {
     assert.deepEqual(parseDocument(JSON.stringify(document)), document);
     assert.ok(matchesSchema(document));
   }
@@ -68,6 +82,18 @@ const refused = {
   "a font size of 0": [
     { ...label, elements: [{ ...element, fontSize: 0 }] },
     /elements\[0\]\.fontSize/,
+  ],
+  "an unknown kind of barcode": [
+    { ...label, elements: [{ ...barcode, format: "morse" }] },
+    /elements\[0\]\.format/,
+  ],
+  "a barcode with no bars": [
+    { ...label, elements: [{ ...barcode, barWidth: 0 }] },
+    /elements\[0\]\.barWidth/,
+  ],
+  "a barcode with no height": [
+    { ...label, elements: [{ ...barcode, height: undefined }] },
+    /elements\[0\]\.height/,
   ],
   "a number too large to hold": [
     '{"width":1e999,"height":10,"elements":[]}',

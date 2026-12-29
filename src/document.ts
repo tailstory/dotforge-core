@@ -2,16 +2,40 @@
 export interface DotforgeDocument {
   width: number;
   height: number;
-  elements: TextElement[];
+  elements: LabelElement[];
   [property: string]: unknown;
 }
 
-/** Text, placed by its top left corner. It can hold fields, as `{{Name}}`. */
+/** Anything on a label, placed by its top left corner. */
+export type LabelElement = TextElement | BarcodeElement;
+
+/** Text. It can hold fields, as `{{Name}}`. */
 export interface TextElement {
   type: "text";
   x: number;
   y: number;
   text: string;
   fontSize: number;
+  [property: string]: unknown;
+}
+
+/** The kinds of barcode a label can hold. */
+export const BARCODE_FORMATS = ["upca", "ean13", "code128"] as const;
+
+export type BarcodeFormat = (typeof BARCODE_FORMATS)[number];
+
+/**
+ * A barcode, with what it holds printed under it. How wide it is follows from
+ * what it holds and `barWidth`, the width of its narrowest bar. `height` is the
+ * bars' own. The text can hold fields, and is not checked against the format.
+ */
+export interface BarcodeElement {
+  type: "barcode";
+  x: number;
+  y: number;
+  text: string;
+  format: BarcodeFormat;
+  barWidth: number;
+  height: number;
   [property: string]: unknown;
 }

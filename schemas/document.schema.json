@@ -9,7 +9,12 @@
     "height": { "$ref": "#/$defs/Side" },
     "elements": {
       "type": "array",
-      "items": { "$ref": "#/$defs/TextElement" }
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/TextElement" },
+          { "$ref": "#/$defs/BarcodeElement" }
+        ]
+      }
     }
   },
   "$defs": {
@@ -24,6 +29,20 @@
         "y": { "type": "number" },
         "text": { "type": "string" },
         "fontSize": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "BarcodeElement": {
+      "description": "A barcode, placed by its top left corner, with what it holds printed under it. barWidth is the width of its narrowest bar, and height is the bars' own.",
+      "type": "object",
+      "required": ["type", "x", "y", "text", "format", "barWidth", "height"],
+      "properties": {
+        "type": { "const": "barcode" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "text": { "type": "string" },
+        "format": { "enum": ["upca", "ean13", "code128"] },
+        "barWidth": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
       }
     }
   }

@@ -2,7 +2,7 @@ import type { DotforgeDocument } from "./document.js";
 
 const FIELD = /\{\{(?!\s*\}\})([^{}]+)\}\}/g;
 
-/** The fields a label's text uses, once each, in the order they appear. */
+/** The fields a label uses, once each, in the order they appear. */
 export function documentFields(document: DotforgeDocument): string[] {
   const names = document.elements.flatMap(({ text }) =>
     Array.from(text.matchAll(FIELD), (match) => match[1]?.trim() ?? ""),
