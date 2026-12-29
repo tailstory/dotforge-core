@@ -16,8 +16,21 @@ export interface TextElement {
   y: number;
   text: string;
   fontSize: number;
+  bold?: boolean;
+  /**
+   * The room the text has. It stays on one line and gets smaller when it does
+   * not fit. Without a width, text is as wide as it needs.
+   */
+  width?: number;
+  /** Where the text sits in its width. Left when it does not say. */
+  align?: TextAlign;
   [property: string]: unknown;
 }
+
+/** The ways text can sit in its width. */
+export const TEXT_ALIGNS = ["left", "center", "right"] as const;
+
+export type TextAlign = (typeof TEXT_ALIGNS)[number];
 
 /** The kinds of barcode a label can hold. */
 export const BARCODE_FORMATS = ["upca", "ean13", "code128"] as const;

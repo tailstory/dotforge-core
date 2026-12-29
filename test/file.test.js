@@ -7,6 +7,7 @@ import {
   MAX_DIMENSION_MM,
   parseDocument,
   serializeDocument,
+  TEXT_ALIGNS,
 } from "@dotforge/core";
 import Ajv from "ajv/dist/2020.js";
 
@@ -35,7 +36,11 @@ test("the schema accepts what the package accepts", () => {
     ...label,
     elements: [element, { ...barcode, format }],
   }));
-  for (const document of [label, largest, ...barcodes]) {
+  const boxes = TEXT_ALIGNS.map((align) => ({
+    ...label,
+    elements: [{ ...element, bold: true, width: 40, align }],
+  }));
+  for (const document of [label, largest, ...barcodes, ...boxes]) {
     assert.deepEqual(parseDocument(JSON.stringify(document)), document);
     assert.ok(matchesSchema(document));
   }
@@ -82,6 +87,18 @@ const refused = {
   "a font size of 0": [
     { ...label, elements: [{ ...element, fontSize: 0 }] },
     /elements\[0\]\.fontSize/,
+  ],
+  "a width of 0": [
+    { ...label, elements: [{ ...element, width: 0 }] },
+    /elements\[0\]\.width/,
+  ],
+  "an unknown alignment": [
+    { ...label, elements: [{ ...element, align: "middle" }] },
+    /elements\[0\]\.align/,
+  ],
+  "a weight that is text": [
+    { ...label, elements: [{ ...element, bold: "yes" }] },
+    /elements\[0\]\.bold/,
   ],
   "an unknown kind of barcode": [
     { ...label, elements: [{ ...barcode, format: "morse" }] },

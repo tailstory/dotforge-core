@@ -28,7 +28,17 @@
         "x": { "type": "number" },
         "y": { "type": "number" },
         "text": { "type": "string" },
-        "fontSize": { "type": "number", "exclusiveMinimum": 0 }
+        "fontSize": { "type": "number", "exclusiveMinimum": 0 },
+        "bold": { "type": "boolean" },
+        "width": {
+          "description": "The room the text has. It stays on one line and gets smaller when it does not fit.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "align": {
+          "description": "Where the text sits in its width.",
+          "enum": ["left", "center", "right"]
+        }
       }
     },
     "BarcodeElement": {
