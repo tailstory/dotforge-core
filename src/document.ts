@@ -1,20 +1,17 @@
+/** A label. Sizes and positions are millimetres. */
 export interface DotforgeDocument {
-  /**
-   * mm
-   */
   width: number;
-  /**
-   * mm
-   */
   height: number;
   elements: TextElement[];
-  [k: string]: unknown;
+  [property: string]: unknown;
 }
+
+/** Text, placed by its top left corner. */
 export interface TextElement {
   type: "text";
   x: number;
   y: number;
   text: string;
   fontSize: number;
-  [k: string]: unknown;
+  [property: string]: unknown;
 }

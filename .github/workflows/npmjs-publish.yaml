@@ -17,6 +17,7 @@ jobs:
       id-token: write
 
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -27,9 +28,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7.1.0
         with:
-          node-version: current
-          registry-url: 'https://registry.npmjs.org'
-          scope: '@dotforge'
+          node-version-file: .nvmrc
+          registry-url: "https://registry.npmjs.org"
+          scope: "@dotforge"
 
       # Staged publishing requires npm CLI version 11.15.0 or later
       # https://docs.npmjs.com/staged-publishing
@@ -39,8 +40,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
+      - name: Build and test
+        run: npm test
 
       - name: Stage to npm
         run: npm stage publish

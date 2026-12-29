@@ -16,6 +16,10 @@ const contents = serializeDocument(label);
 
 Sizes and positions are millimetres. `parseDocument` throws an `InvalidDocumentError` that says what is wrong with a file.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers setup and releases. [AGENTS.md](AGENTS.md) covers the checks and the rules.
+
 ## License
 
 Copyright 2025 Tailstory. [Apache 2.0](LICENSE).

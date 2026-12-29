@@ -1,7 +1,16 @@
 {
   "name": "@dotforge/core",
   "version": "0.10.0",
-  "description": "Core library for Dotforge",
+  "description": "Read, check and write .dotforge label files",
+  "homepage": "https://github.com/tailstory/dotforge-core#readme",
+  "bugs": {
+    "url": "https://github.com/tailstory/dotforge-core/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tailstory/dotforge-core.git"
+  },
+  "license": "Apache-2.0",
   "type": "module",
   "exports": {
     ".": {
@@ -13,24 +22,17 @@
     "dist",
     "src"
   ],
-  "devDependencies": {
-    "json-schema-to-typescript": "^16.0.0",
-    "typescript": "^7.0.2"
-  },
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test",
-    "codegen": "node scripts/generate-types.mjs"
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "npm run build && node --test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/tailstory/dotforge-core.git"
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "typescript": "^7.0.2"
   },
-  "keywords": [],
-  "author": "",
-  "license": "Apache-2.0",
-  "bugs": {
-    "url": "https://github.com/tailstory/dotforge-core/issues"
-  },
-  "homepage": "https://github.com/tailstory/dotforge-core#readme"
+  "engines": {
+    "node": ">=24.12.0"
+  }
 }
