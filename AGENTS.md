@@ -12,7 +12,7 @@ npm test              # builds first
 
 ## Rules
 
-- **This package is the `.dotforge` format.** `src/document.ts` holds its types and `src/file.ts` reads, checks and writes it. A type and its check change together.
+- **This package is the `.dotforge` format.** `src/document.ts` holds its types and `src/file.ts` reads, checks and writes it. `schemas/document.schema.json` says the same for other languages, and the tests hold it to the checks. All three change together.
 - **What the format does not define is kept.** Reading and writing a file loses nothing another program put there.
 - **A check names the field that is wrong**, such as `elements[1].fontSize`.
 - **It runs anywhere JavaScript does.** It has no dependencies and uses nothing only Node or only browsers have.
