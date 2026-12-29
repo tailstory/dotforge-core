@@ -34,7 +34,10 @@ const refused = {
   null: ["null", /document/],
   "a missing width": [{ ...label, width: undefined }, /width/],
   "a height of 0": [{ ...label, height: 0 }, /height/],
-  "a side that is too long": [{ ...label, width: MAX_DIMENSION_MM + 1 }, /width/],
+  "a side that is too long": [
+    { ...label, width: MAX_DIMENSION_MM + 1 },
+    /width/,
+  ],
   "missing elements": [{ ...label, elements: undefined }, /elements/],
   "an element that is null": [{ ...label, elements: [null] }, /elements\[0\]/],
   "an unknown kind of element": [
