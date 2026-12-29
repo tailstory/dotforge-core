@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DotforgeDocument",
+  "description": "A label. Sizes and positions are millimetres.",
+  "type": "object",
+  "required": ["width", "height", "elements"],
+  "properties": {
+    "width": { "$ref": "#/$defs/Side" },
+    "height": { "$ref": "#/$defs/Side" },
+    "elements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/TextElement" }
+    }
+  },
+  "$defs": {
+    "Side": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 },
+    "TextElement": {
+      "description": "Text, placed by its top left corner.",
+      "type": "object",
+      "required": ["type", "x", "y", "text", "fontSize"],
+      "properties": {
+        "type": { "const": "text" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "text": { "type": "string" },
+        "fontSize": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

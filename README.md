@@ -16,6 +16,8 @@ const contents = serializeDocument(label);
 
 Sizes and positions are millimetres. `parseDocument` throws an `InvalidDocumentError` that says what is wrong with a file.
 
+For other languages, [`schemas/document.schema.json`](schemas/document.schema.json) is the format as a JSON Schema.
+
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and releases. [AGENTS.md](AGENTS.md) covers the checks and the rules.

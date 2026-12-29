@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   InvalidDocumentError,
@@ -6,12 +7,24 @@ import {
   parseDocument,
   serializeDocument,
 } from "@dotforge/core";
+import Ajv from "ajv/dist/2020.js";
+
+const schema = new URL("../schemas/document.schema.json", import.meta.url);
+const matchesSchema = new Ajv().compile(JSON.parse(readFileSync(schema)));
 
 const element = { type: "text", x: 5, y: 10, text: "Hello", fontSize: 3 };
 const label = { width: 100, height: 150, elements: [element] };
 
 test("a document survives being written and read", () => {
   assert.deepEqual(parseDocument(serializeDocument(label)), label);
+});
+
+test("the schema accepts what the package accepts", () => {
+  const largest = { ...label, width: MAX_DIMENSION_MM };
+  for (const document of [label, largest]) {
+    assert.deepEqual(parseDocument(JSON.stringify(document)), document);
+    assert.ok(matchesSchema(document));
+  }
 });
 
 test("properties the format does not define are kept", () => {
@@ -72,4 +85,11 @@ for (const [name, [contents, message]] of Object.entries(refused)) {
         error instanceof InvalidDocumentError && message.test(error.message),
     );
   });
+
+  // What is not JSON has nothing to hold against the schema.
+  if (typeof contents === "object") {
+    test(`the schema refuses ${name}`, () => {
+      assert.ok(!matchesSchema(JSON.parse(JSON.stringify(contents))));
+    });
+  }
 }
