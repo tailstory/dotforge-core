@@ -15,7 +15,7 @@
   "$defs": {
     "Side": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 },
     "TextElement": {
-      "description": "Text, placed by its top left corner.",
+      "description": "Text, placed by its top left corner. It can hold fields, as {{Name}}.",
       "type": "object",
       "required": ["type", "x", "y", "text", "fontSize"],
       "properties": {
